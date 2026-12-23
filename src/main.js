@@ -50,17 +50,25 @@ if (motion) {
   });
   gsap.fromTo('.open .full', { yPercent: -3 }, { yPercent: 3, ease, scrollTrigger: { trigger: '.open', start: 'top bottom', end: 'bottom top', scrub } });
 
-  $$('[data-rise]').forEach((el) => {
-    const [a, b] = el.dataset.rise.split(',').map(Number);
-    gsap.fromTo(el, { y: () => a * vh() }, { y: () => b * vh(), ease,
-      scrollTrigger: { trigger: '.dark', start: 'top bottom', end: 'bottom bottom', scrub, invalidateOnRefresh: true } });
-  });
+  // The jellyfish rise as one loose column, spaced by their real heights, so one is always in view.
+  // data-gap is the share of a photo's height before the next one starts. The section is as long as the column needs.
+  const dark = $('.dark'), jellies = $$('.jelly'), SPEED = 0.77;
+  let tops = [], endY = 0;
+  const layout = () => {
+    let at = 0;
+    tops = jellies.map((el) => { const t = at; at += el.offsetHeight * +(el.dataset.gap || 0); return t; });
+    endY = innerHeight - jellies.at(-1).offsetHeight - tops.at(-1);
+    dark.style.height = (2 * innerHeight - endY) / SPEED + 'px';
+  };
+  layout(); ScrollTrigger.addEventListener('refreshInit', layout);
+  jellies.forEach((el, i) => gsap.fromTo(el, { y: () => 2 * innerHeight + tops[i] }, { y: () => endY + tops[i], ease,
+    scrollTrigger: { trigger: dark, start: 'top bottom', end: 'bottom bottom', scrub, invalidateOnRefresh: true } }));
 
   gsap.to('[data-lift]', { y: () => -170 * vh(), ease,
     scrollTrigger: { trigger: '.dark', start: () => 'top+=' + 75 * vh() + ' top', end: () => '+=' + 170 * vh(), scrub, invalidateOnRefresh: true } });
 
   // A slot of light in the dark opens into the whole window.
-  gsap.fromTo('.pane', { clipPath: 'inset(34% 30% 34% 30%)' }, { clipPath: 'inset(0% 0% 0% 0%)', ease,
+  gsap.fromTo('.pane', { clipPath: 'inset(10% 30% 34% 30%)' }, { clipPath: 'inset(0% 0% 0% 0%)', ease,
     scrollTrigger: { trigger: '.window', start: 'top 85%', end: 'top top', scrub } });
 
   document.fonts.ready.then(() => ScrollTrigger.refresh());
