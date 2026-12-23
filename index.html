@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Saltlight, an ocean aquarium</title>
+<meta name="description" content="Saltlight is a concept for an ocean aquarium built as one ramp, from bright surface water down to the dark.">
+<meta name="theme-color" content="#063a8c">
+<link rel="icon" href="/favicon.png">
+<script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('motion')</script>
+<link rel="stylesheet" href="/src/style.css">
+</head>
+<body>
+<a class="skip" href="#visit">Skip to plan your visit</a>
+
+<header class="bar">
+  <a class="bar-name" href="#top">Saltlight</a>
+  <nav aria-label="Main">
+    <a href="#worlds">Worlds</a>
+    <a href="#dark">The dark</a>
+    <a href="#window">The window</a>
+  </nav>
+  <a class="btn" href="#visit">Plan your visit</a>
+</header>
+<p class="depth" aria-hidden="true"><span data-depth>0</span> m down</p>
+
+<main id="top">
+  <section class="hero" aria-labelledby="name">
+    <picture class="scene">
+      {{src hero-tall | (max-aspect-ratio: 9/16) 57svh, 100vw | (max-aspect-ratio: 4/5)}}
+      {{pic hero | (max-aspect-ratio: 3/2) 150svh, 100vw | A sea turtle seen from below, dark against the sun and its rays | fetchpriority="high"}}
+    </picture>
+    <h1 id="name" aria-label="Saltlight"><span aria-hidden="true"><i>Salt</i><i>light</i></span></h1>
+    <div class="scene cut" aria-hidden="true"><picture>{{pic turtle | (max-aspect-ratio: 4/5) 34svh, 23vw | | }}</picture></div>
+    <div class="hero-foot">
+      <p>An ocean aquarium built as one long way down.</p>
+      <a class="btn" href="#visit">Plan your visit</a>
+    </div>
+  </section>
+
+  <section class="enter">
+    <h2>You walk in at the surface.</h2>
+    <figure class="shoal" data-drift="-9"><picture>{{pic shoal | (max-width: 760px) 92vw, 62vw | A dense shoal of silver fish turning together}}</picture></figure>
+    <p class="say">There are no floors and no map. One ramp curves down through the water, and every turn is deeper, darker and quieter than the last.</p>
+  </section>
+
+  <div id="worlds">
+    <section class="world reef">
+      <figure data-drift="-6"><picture>{{pic reef | (max-width: 760px) 100vw, 78vw | Orange and yellow reef fish above a ledge of coral}}</picture></figure>
+      <h2>Reef</h2>
+      <p>Six metres down. Bright, crowded and territorial. Stand still for a minute and the small fish come back out.</p>
+    </section>
+
+    <section class="world kelp">
+      <figure data-drift="-14"><picture>{{pic kelp | (max-width: 760px) 86vw, 46vw | Sardines streaming past tall golden kelp}}</picture></figure>
+      <h2 data-drift="6">Kelp</h2>
+      <p>Fourteen metres down. A forest rooted in the floor beside you. Sardines pass through it like weather.</p>
+    </section>
+
+    <section class="world open">
+      <picture class="full">{{src open-tall | (max-aspect-ratio: 9/16) 80svh, 100vw | (max-aspect-ratio: 4/5)}}{{pic open | (max-aspect-ratio: 3/2) 178svh, 100vw | A manta ray crossing dark blue water beside a shaft of light}}</picture>
+      <h2>Open water</h2>
+      <p>Twenty-two metres down. Nothing to hold on to. The manta makes a slow lap and the room goes quiet.</p>
+    </section>
+  </div>
+
+  <section class="dark" id="dark">
+    <div class="stage">
+      <picture class="jelly nettles" data-rise="200,-200">{{pic nettles | (max-width: 760px) 190vw, 100vw | Two amber sea nettles trailing long tentacles}}</picture>
+      <picture class="jelly crystal" data-rise="310,-60">{{pic crystal | (max-width: 760px) 120vw, 54vw | A blue jellyfish with bright green points along its tentacles}}</picture>
+      <picture class="jelly drift" data-rise="340,-28">{{pic drift | (max-width: 760px) 150vw, 62vw | A golden sea nettle hanging in black water}}</picture>
+      <div class="dark-text" data-lift>
+        <h2>No daylight gets this far.</h2>
+        <p>The jellyfish hall is lit only by its tanks. Give your eyes a minute, then look up.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="window" id="window">
+    <div class="pane"><picture class="full">{{src window-tall | (max-aspect-ratio: 9/16) 67svh, 100vw | (max-aspect-ratio: 4/5)}}{{pic window | (max-aspect-ratio: 3/2) 153svh, 100vw | A crowd in silhouette watching a whale shark glide past an enormous window}}</picture></div>
+    <div class="window-text">
+      <h2>The ramp ends at the big window.</h2>
+      <p>One sheet of acrylic, with a whale shark on the other side. Sit on the floor. Stay until we close.</p>
+    </div>
+  </section>
+
+  <section class="visit" id="visit" aria-labelledby="visit-h">
+    <h2 id="visit-h">Come down</h2>
+    <div class="visit-cols">
+      <div class="facts">
+        <p>Open every day, 10:00 to 18:00.<br>Last entry is at 16:00.</p>
+        <p>Allow two hours. The ramp is step-free from the door to the window.</p>
+        <p>Saltlight is a portfolio concept. This form checks your details, but it sends nothing and books nothing.</p>
+      </div>
+      <form novalidate>
+        <div class="field">
+          <label for="date">Day</label>
+          <input id="date" name="date" type="date" required aria-describedby="date-e"><p class="err" id="date-e"></p>
+        </div>
+        <div class="field people" role="group" aria-label="People" aria-describedby="people-e">
+          <div class="step"><label for="adults">Adults</label><span><button type="button" data-step="-1" aria-label="One adult fewer">−</button><input id="adults" name="adults" inputmode="numeric" value="2" maxlength="2"><button type="button" data-step="1" aria-label="One adult more">+</button></span></div>
+          <div class="step"><label for="children">Children</label><span><button type="button" data-step="-1" aria-label="One child fewer">−</button><input id="children" name="children" inputmode="numeric" value="0" maxlength="2"><button type="button" data-step="1" aria-label="One child more">+</button></span></div>
+          <p class="err" id="people-e"></p>
+        </div>
+        <fieldset class="field" aria-describedby="time-e">
+          <legend>Arrive at</legend>
+          <div class="times"></div><p class="err" id="time-e"></p>
+        </fieldset>
+        <div class="field">
+          <label for="fullname">Name</label>
+          <input id="fullname" name="name" type="text" autocomplete="name" required aria-describedby="fullname-e"><p class="err" id="fullname-e"></p>
+        </div>
+        <div class="field">
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email" autocomplete="email" required aria-describedby="email-e"><p class="err" id="email-e"></p>
+        </div>
+        <button class="go" type="submit">Plan this visit</button>
+      </form>
+      <div class="done" tabindex="-1" hidden>
+        <h3>Your plan is ready</h3>
+        <p data-summary></p>
+        <p>This is a concept site, so nothing was sent and nothing was booked.</p>
+        <button class="go" type="button" data-again>Change the plan</button>
+      </div>
+    </div>
+    <footer><p>Saltlight is an invented aquarium, made as a design portfolio piece.</p><p>Photographs from Pexels, used under the Pexels licence.</p></footer>
+  </section>
+</main>
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>
