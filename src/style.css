@@ -110,15 +110,43 @@ h1 i{font-style:normal}
 .visit-cols{display:grid;grid-template-columns:4fr 7fr;gap:6vw;margin-top:6vw}
 .facts{display:grid;gap:1.3em;align-content:start;font-weight:500;max-width:24em}
 .facts p:first-child{font-size:1.5em;line-height:1.25;font-weight:650}
-form{display:grid;grid-template-columns:1fr 1fr;gap:2.6em 3em;align-content:start}
+form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2.6em 3em;align-content:start}
 .field{border:0;padding:0;min-width:0}
 fieldset.field{grid-column:1/-1}
 .people{display:flex;flex-wrap:wrap;gap:1em 2em}
-label,legend{display:block;font-weight:650;padding:0;margin-bottom:.35em}
-.field>input{width:100%;font:600 1.5em/1.2 Hanken,sans-serif;color:var(--ink);background:none;border:0;border-bottom:.11em solid var(--ink);border-radius:0;padding:.3em 0 .4em;height:2.1em;-webkit-appearance:none;appearance:none}
-.field>input:focus-visible{outline-offset:6px}
-input[type=date]:focus-within{outline:3px solid var(--ink);outline-offset:6px}
-input[aria-invalid=true]{border-bottom-width:.22em!important}
+.who{grid-column:1/-1;min-width:0;display:grid;grid-template-columns:2fr 3fr;gap:inherit}
+label,legend,.label{display:block;font-weight:650;padding:0;margin-bottom:.35em}
+/* The line under a field and its fill are both inset shadows, so autofill can be painted over in the page's own colour. */
+.field>input,.day,.step input{--line:.11em;--fill:transparent;font:600 1.25em/1.2 Hanken,sans-serif;color:var(--ink);caret-color:var(--ink);background:none;border:0;border-radius:0;box-shadow:inset 0 calc(var(--line)*-1) var(--ink),inset 0 0 0 20em var(--fill);transition:box-shadow .15s;-webkit-appearance:none;appearance:none}
+.field>input,.day{width:100%;height:2.5em;padding:.2em 0 .3em}
+.step input{--line:0em}
+[aria-invalid=true]{--line:.2em!important}
+.field>input:focus-visible,.day:focus-visible,.day[aria-expanded=true],.step input:focus-visible{--line:.28em!important;--fill:#e69f00;outline:.4em solid #e69f00;outline-offset:0;border-radius:0}
+form input:-webkit-autofill,form input:-webkit-autofill:hover{--fill:var(--torch);-webkit-text-fill-color:var(--ink);caret-color:var(--ink);transition:none}
+form input:-webkit-autofill:focus{--fill:#e69f00;-webkit-text-fill-color:var(--ink)}
+form input:-webkit-autofill::first-line{font:600 1em/1.2 Hanken,sans-serif;color:var(--ink)}
+
+/* calendar */
+.date{position:relative}
+.day{display:flex;align-items:center;justify-content:space-between;text-align:left;cursor:pointer;white-space:nowrap}
+.chev{flex:none;width:.5em;height:.5em;margin:0 .35em .2em;border:solid;border-width:0 .13em .13em 0;transform:rotate(45deg)}
+.cal{position:absolute;z-index:5;left:0;top:calc(100% + .5em);width:21em;max-width:calc(100vw - 2*var(--pad));background:var(--ink);color:var(--foam);padding:1em;scroll-margin:1.2em;box-shadow:0 0 0 .5em var(--torch)}
+.cal[hidden]{display:none}
+.visit .cal :focus-visible{outline:.16em solid var(--torch);outline-offset:.12em;border-radius:50%}
+.cal-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:.6em}
+.cal-top p{font-family:Anybody;font-weight:900;font-size:1.2em;line-height:1;font-stretch:112%;letter-spacing:-.01em;color:var(--torch)}
+.cal button{font:600 1em/1 Hanken,sans-serif;font-variant-numeric:tabular-nums;color:inherit;background:none;border:0;border-radius:50%;padding:0;width:100%;aspect-ratio:1;cursor:pointer;display:grid;place-items:center}
+.cal-top button{width:2.6em;min-width:44px}
+.cal-top .chev{margin:0;transform:translateX(15%) rotate(135deg)}
+.cal-top [data-m="1"] .chev{transform:translateX(-15%) rotate(-45deg)}
+.cal button:not(:disabled,[aria-disabled=true]):hover{background:var(--foam);color:var(--ink)}
+.cal button:disabled,.cal [aria-disabled=true]{opacity:.38;cursor:default}
+.cal table{width:100%;table-layout:fixed;border-collapse:collapse}
+.cal th{font-weight:500;font-size:.85em;padding:.3em 0 .5em}
+.cal td{padding:.06em}
+.cal td:empty::before{content:"";display:block;aspect-ratio:1}
+.cal [aria-current=date]{text-decoration:underline;text-decoration-thickness:.14em;text-underline-offset:.3em}
+.cal [aria-selected=true] button{background:var(--torch);color:var(--ink)}
 .times{display:flex;flex-wrap:wrap;gap:.5em}
 .times label{margin:0;position:relative;cursor:pointer}
 .times input{position:absolute;opacity:0;inset:0;width:100%;height:100%;cursor:pointer}
@@ -126,7 +154,7 @@ input[aria-invalid=true]{border-bottom-width:.22em!important}
 .times input:checked+span{background:var(--ink);color:var(--torch)}
 .times input:focus-visible+span{outline:3px solid var(--ink);outline-offset:4px}
 .step>span{display:flex;align-items:center;gap:.2em}
-.step input{width:2em;text-align:center;font:650 1.5em/1 Hanken;color:inherit;background:none;border:0;padding:.3em 0}
+.step input{width:2em;height:1.7em;text-align:center;font-size:1.5em;padding:0}
 .step button{width:2.5em;height:2.5em;min-width:44px;min-height:44px;border-radius:50%;border:.12em solid var(--ink);background:none;color:inherit;font:600 1em/1 Hanken;cursor:pointer}
 .step button:hover,.times label:hover span{background:var(--ink);color:var(--torch)}
 .err{font-weight:650;margin-top:.45em;font-size:.95em;flex-basis:100%}
@@ -139,7 +167,9 @@ input[aria-invalid=true]{border-bottom-width:.22em!important}
 .done [data-summary]{font-size:1.6em;line-height:1.25;font-weight:650}
 footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.4em 3em;margin-top:auto;padding-top:9vw;font-size:.9em;font-weight:500}
 
+@media (max-width:1360px){form{grid-template-columns:minmax(0,1fr)}.who{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:760px){
+  .who{container-type:inline-size}.field>input[type=email]{font-size:min(1.02em,5.2cqi);height:3.06em}
   .bar nav{display:none}.bar-name{margin-right:auto}.at-top .bar{visibility:hidden}
   .enter{display:block;padding:18vw var(--pad) 14vw}
   .enter h2{font-size:17.2vw;font-stretch:108%}
@@ -164,7 +194,7 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.4em 3em;ma
   .visit>h2{font-size:23.5vw;white-space:normal;font-stretch:124%}
   .visit-cols{display:block}
   .people{flex-wrap:nowrap;gap:1.6em;flex-wrap:wrap}.step button{width:44px;height:44px}
-  form,.done{margin-top:14vw}form{grid-template-columns:1fr;gap:2em}
+  form,.done{margin-top:14vw}form{gap:2em}
   .done h3{font-size:12vw}
   footer{padding-top:20vw}
   .go{font-size:1.5em}

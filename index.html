@@ -93,9 +93,11 @@
         <p>Saltlight is a portfolio concept. This form checks your details, but it sends nothing and books nothing.</p>
       </div>
       <form novalidate>
-        <div class="field">
-          <label for="date">Day</label>
-          <input id="date" name="date" type="date" required aria-describedby="date-e"><p class="err" id="date-e"></p>
+        <div class="field date">
+          <p class="label" id="day-l">Day</p>
+          <input type="hidden" name="date">
+          <button class="day" id="day" type="button" aria-haspopup="dialog" aria-expanded="false" aria-labelledby="day-l day" aria-describedby="date-e"><span>Choose a day</span><i class="chev"></i></button>
+          <div class="cal" role="dialog" aria-label="Choose a day" hidden></div><p class="err" id="date-e"></p>
         </div>
         <div class="field people" role="group" aria-label="People" aria-describedby="people-e">
           <div class="step"><label for="adults">Adults</label><span><button type="button" data-step="-1" aria-label="One adult fewer">−</button><input id="adults" name="adults" inputmode="numeric" value="2" maxlength="2"><button type="button" data-step="1" aria-label="One adult more">+</button></span></div>
@@ -106,6 +108,7 @@
           <legend>Arrive at</legend>
           <div class="times"></div><p class="err" id="time-e"></p>
         </fieldset>
+        <div class="who">
         <div class="field">
           <label for="fullname">Name</label>
           <input id="fullname" name="name" type="text" autocomplete="name" required aria-describedby="fullname-e"><p class="err" id="fullname-e"></p>
@@ -113,6 +116,7 @@
         <div class="field">
           <label for="email">Email</label>
           <input id="email" name="email" type="email" autocomplete="email" required aria-describedby="email-e"><p class="err" id="email-e"></p>
+        </div>
         </div>
         <button class="go" type="submit">Plan this visit</button>
       </form>

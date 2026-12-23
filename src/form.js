@@ -1,8 +1,7 @@
+import { calendar, today } from './calendar.js';
+
 const form = document.querySelector('form'), done = document.querySelector('.done');
-const f = form.elements, pad = (n) => String(n).padStart(2, '0');
-const iso = (d) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
-const today = iso(new Date());
-f.date.min = today;
+const f = form.elements, day = calendar(form.querySelector('.date'));
 
 document.querySelector('.times').innerHTML = [10, 11, 12, 13, 14, 15, 16]
   .map((h) => `<label><input type="radio" name="time" value="${h}:00"><span>${h}:00</span></label>`).join('');
@@ -14,7 +13,7 @@ const say = (id, msg, ...els) => {
 };
 const num = (el) => (/^\d+$/.test(el.value.trim()) ? +el.value : NaN);
 const checks = {
-  date: () => say('date', !f.date.value ? 'Choose a day.' : f.date.value < today ? 'That day has passed. Choose today or later.' : '', f.date),
+  date: () => say('date', !f.date.value ? 'Choose a day.' : f.date.value < today() ? 'That day has passed. Choose today or later.' : '', day),
   time: () => say('time', f.time.value ? '' : 'Choose an arrival time.'),
   people: () => { const a = num(f.adults), c = num(f.children);
     return say('people', !(a >= 0 && c >= 0) ? 'Use whole numbers.' : a < 1 ? 'Bring at least one adult.' : a + c > 12 ? 'Twelve people is the most for one visit.' : '', f.adults, f.children); },
@@ -35,11 +34,11 @@ form.addEventListener('click', (e) => {
 form.addEventListener('submit', (e) => {
   e.preventDefault(); tried = true;
   const bad = Object.keys(checks).filter((k) => !checks[k]());
-  if (bad.length) { ({ date: f.date, time: f.time[0], people: f.adults, name: f.name, email: f.email })[bad[0]].focus(); return; }
-  const day = new Date(f.date.value + 'T12:00').toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' });
+  if (bad.length) { ({ date: day, time: f.time[0], people: f.adults, name: f.name, email: f.email })[bad[0]].focus(); return; }
+  const on = new Date(f.date.value + 'T12:00').toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' });
   const a = num(f.adults), c = num(f.children);
   const who = `${a} ${a === 1 ? 'adult' : 'adults'}` + (c ? ` and ${c} ${c === 1 ? 'child' : 'children'}` : '');
-  done.querySelector('[data-summary]').textContent = `${f.name.value.trim()}, ${day} at ${f.time.value}, ${who}.`;
+  done.querySelector('[data-summary]').textContent = `${f.name.value.trim()}, ${on} at ${f.time.value}, ${who}.`;
   form.hidden = true; form.style.display = 'none'; done.hidden = false; done.focus();
 });
-done.querySelector('[data-again]').addEventListener('click', () => { done.hidden = true; form.hidden = false; form.style.display = ''; f.date.focus(); });
+done.querySelector('[data-again]').addEventListener('click', () => { done.hidden = true; form.hidden = false; form.style.display = ''; day.focus(); });
